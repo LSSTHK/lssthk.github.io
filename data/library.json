@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T18:18:08Z",
+  "updatedAt": "2026-12-21T18:22:40Z",
   "site": {
     "name": "LSSTHK 的像素信号站",
     "owner": "LSSTHK",
@@ -60,6 +60,21 @@
       "lyrics": "作曲 : ばんばんしー"
     },
     {
+      "id": "kanone-atlas-rush",
+      "title": "ATLAS RUSH",
+      "artist": "kanone",
+      "album": "maimai でらっくす グッズキャンペーンDiSC -PRiSM-",
+      "description": "",
+      "src": "media/music/kanone-atlas-rush.flac",
+      "cover": "media/covers/kanone-atlas-rush-1797876072096.jpg",
+      "duration": 141.1,
+      "size": 20634791,
+      "tags": [],
+      "featured": false,
+      "addedAt": "2026-12-21T17:59:05Z",
+      "lyrics": ""
+    },
+    {
       "id": "official髭男dism-pretender",
       "title": "Pretender",
       "artist": "Official髭男dism",
@@ -103,21 +118,6 @@
       "featured": false,
       "addedAt": "2026-12-21T17:12:43Z",
       "lyrics": "滅びゆく世界の真ん中で\n在逐渐崩毁的世界中央\n君の鼓動をなぞる\n描摹你的心跳\n偽りと孤独が溶けては混ざり\n虚伪与孤独融解交织\n色が変わっていく\n色泽逐渐变幻\n\n\n滲んでいくインクごと照らせるように\n为了连渗透模糊的墨迹都得以照亮\n今は未来を描き直すよ\n此刻重新勾勒未来\nもう戻ることはできない\n如今已无法回头\n自分でレールを引いていこう\n亲手铺设轨道前进吧\n\n\n君の祈りを愛と呼ぶなら\n倘若将你的祈愿称作爱\n夜が明けてもまた会いにいこう\n即便天明也会再度前往你身边\n君のため 脱線も怖くないさ\n为了你 偏离轨道也无所畏惧\n運命(さだめ)なんていらない\n并不需要所谓的命运\nここで生きるよ\n我会在这里活下去\n\n\n奪い去るはずの微笑みを\n那本该夺去的笑容\n今は守っている\n如今我却守护着它\n冷たくなっていた心を\n变得冰冷的心\n君はあたためる\n是你将之温暖\n\n\n掠れているインクすら愛せるように\n为了连干涸淡去的墨迹也得以珍爱\n未だ未来を夢に見るよ\n我依然在梦里遥想未来\nもう今は進むしかない\n此刻唯有继续前行\n壊れた世界を越えていこう\n跨越这破碎的世界吧\n\n\n君の祈りと藍の心臓を\n你的祈愿与蓝色的心脏\n夜が明けるまで守り続けよう\n直到天明都会持续守护\n君のため なんでもできるかもと\n为了你 或许我将无所不能\n描き直した未来を\n将重新勾勒的未来\nここで創っていく\n在这里创造出来\n\n\n空になったインクでも描き続けた\n就算墨水已空 仍继续描绘\n何かそこに意味はあるのだと\n相信那里定有意义\n朝になったその先を歩けるように\n为了能迈向黎明之后的彼方\nこの心を紡いで\n将这份心意编织延续\n\n\n君の祈りを\n将你的祈愿\n夜が明けるため光に変えて\n化作指引天明之光\n君は託した一人じゃないんだ\n你已然托付 并非孤身一人\n鼓動のままで\n遵循心跳的节奏\n君のために時を越えて手を伸ばす\n为了你 超越时空伸出手\n\n\n夜が明けた世界の端っこで\n在黎明已至的世界一隅\n君の鼓動をなぞる\n描摹你的心跳\nもう一度ここで君に会いにいこう\n就在这里 再一次前往你身边"
-    },
-    {
-      "id": "kanone-atlas-rush",
-      "title": "ATLAS RUSH",
-      "artist": "kanone",
-      "album": "maimai でらっくす グッズキャンペーンDiSC -PRiSM-",
-      "description": "",
-      "src": "media/music/kanone-atlas-rush.flac",
-      "cover": "media/covers/kanone-atlas-rush-1797876072096.jpg",
-      "duration": 141.1,
-      "size": 20634791,
-      "tags": [],
-      "featured": false,
-      "addedAt": "2026-12-21T17:59:05Z",
-      "lyrics": ""
     },
     {
       "id": "ヨルシカ-だから僕は音楽を辞めた",
