@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" shape-rendering="crispEdges">
+  <rect width="600" height="600" fill="#1a1640"/>
+  <rect x="24" y="24" width="552" height="552" fill="none" stroke="#4d47a1" stroke-width="8"/>
+  <!-- pixel cassette -->
+  <rect x="122" y="178" width="356" height="244" fill="#ff7ab8"/>
+  <rect x="138" y="194" width="324" height="212" fill="#30286c"/>
+  <rect x="168" y="224" width="264" height="116" fill="#fff4c7"/>
+  <rect x="190" y="246" width="62" height="62" fill="#30286c"/>
+  <rect x="348" y="246" width="62" height="62" fill="#30286c"/>
+  <g fill="#67e8f9">
+    <rect x="208" y="264" width="26" height="26"/>
+    <rect x="366" y="264" width="26" height="26"/>
+  </g>
+  <rect x="266" y="260" width="68" height="32" fill="#ff7ab8"/>
+  <g fill="#ffe58f">
+    <rect x="190" y="372" width="28" height="16"/><rect x="382" y="372" width="28" height="16"/>
+  </g>
+  <!-- pixel star -->
+  <g fill="#ffe58f">
+    <rect x="286" y="92" width="28" height="88"/>
+    <rect x="262" y="116" width="76" height="40"/>
+    <rect x="278" y="102" width="44" height="68" fill="#fff4c7"/>
+  </g>
+  <g fill="#67e8f9">
+    <rect x="76" y="96" width="8" height="8"/><rect x="504" y="128" width="8" height="8"/>
+    <rect x="486" y="472" width="8" height="8"/><rect x="96" y="484" width="8" height="8"/>
+  </g>
+  <text x="300" y="558" text-anchor="middle" font-family="'Courier New', monospace" font-size="28" font-weight="700" letter-spacing="4" fill="#a9a2ff">NO SIGNAL / NO COVER</text>
+</svg>

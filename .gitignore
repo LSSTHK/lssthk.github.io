@@ -1,0 +1,27 @@
+# Build output and local test artifacts
+_site/
+.test-artifacts/
+
+# Local-only tools and notes: stay on this computer, never pushed
+/admin/
+/scripts/
+/tests/
+/docs/
+/启动管理后台.bat
+/README.local.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary upload files
+*.part
+.library-*.tmp

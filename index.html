@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b081f">
+  <meta name="description" content="LSSTHK 的个人音乐与文件小站：在线听歌、看歌词、分类找文件。">
+  <meta property="og:title" content="LSSTHK 的像素信号站">
+  <meta property="og:description" content="把喜欢的声音和文件，收进一颗会发光的小行星。">
+  <meta property="og:type" content="website">
+  <title>LSSTHK 的像素信号站</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="preload" href="./assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#music">跳到主要内容</a>
+  <div class="site-bg" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <img class="brand-icon" src="./assets/img/favicon.svg" width="44" height="44" alt="">
+        <span class="brand-copy">
+          <span class="brand-en">PIXEL SIGNAL</span>
+          <span class="brand-cn" id="brand-name">LSSTHK 的像素信号站</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#music"><span class="nav-index">01</span>音乐</a>
+        <a href="#files"><span class="nav-index">02</span>文件柜</a>
+        <a href="#about" class="nav-about"><span class="nav-index">03</span>关于</a>
+      </nav>
+      <div class="on-air" aria-label="站点在线">
+        <span class="on-air-dot" aria-hidden="true"></span>
+        <span>ON AIR</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-copy">
+        <p class="eyebrow" id="hero-kicker">PIXEL SIGNAL STATION // EST. 2026</p>
+        <h1 id="site-title"><span id="site-name">LSSTHK 的像素信号站</span></h1>
+        <p class="hero-tagline" id="site-tagline">把喜欢的声音和文件，收进一颗会发光的小行星。</p>
+        <p class="hero-desc" id="site-description">这里是 LSSTHK 的个人音乐与文件小站：听一首 8-bit 小曲，或者翻开文件柜，带走一份有趣的存档。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#music">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>
+            开始收听
+          </a>
+          <a class="btn btn-ghost" href="#files">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6h7l2 2h9v11H3zM5 8v9h14V10h-8.2l-2-2z"/></svg>
+            打开文件柜
+          </a>
+        </div>
+        <dl class="hero-stats" aria-label="站点统计">
+          <div>
+            <dt>曲目</dt>
+            <dd><span id="stat-tracks">--</span><small>TRACKS</small></dd>
+          </div>
+          <div>
+            <dt>文件</dt>
+            <dd><span id="stat-files">--</span><small>FILES</small></dd>
+          </div>
+          <div>
+            <dt>容量</dt>
+            <dd><span id="stat-size">--</span><small>ARCHIVE</small></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-chip chip-top">16-BIT<br>STEREO</div>
+        <div class="hero-chip chip-bottom">SIGNAL<br>LOCKED</div>
+        <div class="pixel-window">
+          <div class="window-bar">
+            <span>NOW PLAYING</span>
+            <span class="window-lights"><i></i><i></i><i></i></span>
+          </div>
+          <div class="window-body">
+            <div class="hero-art-frame">
+              <img id="hero-cover" src="./media/covers/pixel-breeze.svg" alt="" width="360" height="360">
+              <span class="hero-art-glare"></span>
+            </div>
+            <div class="window-track-line">
+              <span id="hero-track-label">PIXEL BREEZE</span>
+              <span class="window-eq"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="window-foot">
+            <span>CH.01</span>
+            <span>INSERT COIN</span>
+            <span>∞ LOOP</span>
+          </div>
+        </div>
+        <span class="hero-star star-a">✦</span>
+        <span class="hero-star star-b">✧</span>
+        <span class="hero-star star-c">✦</span>
+      </div>
+    </section>
+
+    <section class="section music-section" id="music" aria-labelledby="music-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">01 / MUSIC ARCHIVE</p>
+          <h2 id="music-title">音乐播放室</h2>
+          <p class="section-sub">选一首歌，把频道调到 16-bit。</p>
+        </div>
+        <div class="section-stamp" aria-hidden="true">PLAY<br>IT<br>LOUD!</div>
+      </div>
+
+      <div class="music-layout">
+        <article class="player-card" id="player-card" aria-label="音乐播放器">
+          <div class="player-top">
+            <div class="cover-stage">
+              <div class="vinyl-disc" aria-hidden="true"><span></span></div>
+              <div class="cover-frame">
+                <img id="current-cover" src="./assets/img/cover-fallback.svg" width="340" height="340" alt="">
+              </div>
+            </div>
+            <div class="now-info">
+              <p class="now-label"><i class="live-dot" aria-hidden="true"></i><span id="now-label-text">READY TO PLAY</span></p>
+              <h3 id="current-title">选一首歌开始</h3>
+              <p class="current-artist" id="current-artist">播放列表就在旁边 →</p>
+              <p class="current-album" id="current-album"></p>
+              <div class="tag-list" id="current-tags"></div>
+            </div>
+          </div>
+
+          <div class="progress-row">
+            <span id="time-current">00:00</span>
+            <input type="range" id="progress" min="0" max="1000" step="1" value="0" aria-label="播放进度">
+            <span id="time-total">00:00</span>
+          </div>
+
+          <div class="player-controls" role="group" aria-label="播放控制">
+            <button class="icon-btn" id="shuffle-btn" type="button" aria-label="随机播放" aria-pressed="false" title="随机播放">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3h5v5h-2V6.4l-4.2 4.2-1.4-1.4L17.6 5H16zm3 13v1.6l-4.2-4.2 1.4-1.4L19 14.9V14h2v5h-5v-2h2zM3 7h4l11 11h-4L3 7zm0 11 4-1 4-4 1.4 1.4-4.3 4.3L5 20H3z"/></svg>
+            </button>
+            <button class="icon-btn" id="prev-btn" type="button" aria-label="上一首" title="上一首">
+              <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path fill="currentColor" d="M6 5h2v14H6zm13 1v12L9 12z"/></svg>
+            </button>
+            <button class="play-btn" id="play-btn" type="button" aria-label="播放" title="播放 / 暂停">
+              <svg id="icon-play" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg>
+              <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+            </button>
+            <button class="icon-btn" id="next-btn" type="button" aria-label="下一首" title="下一首">
+              <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM5 6v12l10-6z"/></svg>
+            </button>
+            <button class="icon-btn" id="repeat-btn" type="button" aria-label="循环模式：关闭" title="循环模式：关闭">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17 2l4 4-4 4V7H7a3 3 0 0 0-3 3v1H2v-1a5 5 0 0 1 5-5h10zM7 22l-4-4 4-4v3h10a3 3 0 0 0 3-3v-1h2v1a5 5 0 0 1-5 5H7z"/></svg>
+              <span class="repeat-one-flag" aria-hidden="true">1</span>
+            </button>
+            <div class="volume">
+              <button class="icon-btn small" id="mute-btn" type="button" aria-label="静音" aria-pressed="false" title="静音">
+                <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9zm12.5 3a4 4 0 0 0-2-3.5v7A4 4 0 0 0 15.5 12zM13.5 4v2.1a6.5 6.5 0 0 1 0 11.8V20a8.5 8.5 0 0 0 0-16z"/></svg>
+              </button>
+              <input type="range" id="volume-range" min="0" max="100" step="1" value="80" aria-label="音量">
+            </div>
+          </div>
+
+          <div class="player-status-line">
+            <span class="status-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="player-status-text">播放引擎待命中</span>
+            <span class="fmt-badge" id="current-format">AUDIO</span>
+          </div>
+
+          <div class="lyrics-panel" aria-labelledby="lyrics-title">
+            <div class="lyrics-head">
+              <span id="lyrics-title">LYRICS // 歌词</span>
+              <span id="lyrics-count">--</span>
+            </div>
+            <div class="lyrics-scroll" id="lyrics-scroll" tabindex="0" aria-label="歌词滚动区">
+              <ol class="lyrics-list" id="lyrics-list">
+                <li class="lyrics-empty">选一首歌，歌词会在这里滚动。</li>
+              </ol>
+            </div>
+          </div>
+          <audio id="audio" preload="metadata"></audio>
+        </article>
+
+        <aside class="playlist-panel" aria-labelledby="playlist-title">
+          <div class="playlist-head">
+            <div>
+              <p class="panel-kicker">QUEUE // <span id="queue-count">00</span></p>
+              <h3 id="playlist-title">播放列表</h3>
+            </div>
+            <label class="search-box search-box-small">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m20 20-4.6-4.6M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+              <span class="sr-only">搜索歌曲</span>
+              <input type="search" id="track-search" placeholder="搜歌名 / 歌手 / 标签" autocomplete="off">
+            </label>
+          </div>
+          <div class="track-list" id="track-list" role="list" aria-live="polite">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+          <div class="empty-state hidden" id="track-empty">
+            <span class="empty-pixel" aria-hidden="true">…</span>
+            <strong>没有找到匹配的歌曲</strong>
+            <span>换个关键词，或者清空搜索框。</span>
+          </div>
+          <div class="playlist-foot">
+            <span>点击曲目即可播放</span>
+            <span class="playlist-foot-dot" aria-hidden="true">●</span>
+            <span>支持后台继续播放</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section files-section" id="files" aria-labelledby="files-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">02 / FILE SHELF</p>
+          <h2 id="files-title">次元文件柜</h2>
+          <p class="section-sub">文档、图片、压缩包和奇奇怪怪的存档，都放在这里。</p>
+        </div>
+        <div class="section-stamp stamp-cyan" aria-hidden="true">OPEN<br>24H</div>
+      </div>
+
+      <div class="file-toolbar">
+        <div class="filter-chips" id="file-filters" role="group" aria-label="按分类筛选"></div>
+        <label class="search-box file-search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m20 20-4.6-4.6M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+          <span class="sr-only">搜索文件</span>
+          <input type="search" id="file-search" placeholder="搜索文件标题、说明或格式…" autocomplete="off">
+        </label>
+      </div>
+
+      <p class="file-summary" id="file-summary" aria-live="polite">正在读取文件柜…</p>
+      <div class="file-list" id="file-list">
+        <div class="skeleton-row file-skeleton"></div>
+        <div class="skeleton-row file-skeleton"></div>
+      </div>
+      <div class="empty-state hidden" id="file-empty">
+        <span class="empty-pixel" aria-hidden="true">404</span>
+        <strong>文件柜里暂时没有匹配项</strong>
+        <span>试试别的分类或关键词。</span>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="about-card">
+        <div class="about-copy">
+          <p class="section-index">03 / ABOUT THIS STATION</p>
+          <h2 id="about-title">一颗小行星的自我介绍</h2>
+          <p>一颗由像素、8-bit 节拍和旧文件柜组成的小行星。这里没有推荐算法，只有站长觉得不错的声音和东西。</p>
+          <p class="about-small">公网内容与代码托管在 GitHub Pages，音乐和文件仅通过站长的本机后台更新。</p>
+        </div>
+        <dl class="about-facts">
+          <div><dt>STATION OWNER</dt><dd id="about-owner">LSSTHK</dd></div>
+          <div><dt>HOSTED ON</dt><dd>GitHub Pages</dd></div>
+          <div><dt>LAST UPDATE</dt><dd id="last-updated">--</dd></div>
+          <div><dt>TRANSMISSION</dt><dd><span class="online-mark">●</span> ONLINE</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="error-panel hidden" id="load-error" role="alert">
+      <span class="error-code">SIGNAL LOST</span>
+      <h2>站点档案没有加载成功</h2>
+      <p id="load-error-text">请检查网络后再试一次。</p>
+      <button class="btn btn-primary" id="retry-btn" type="button">重新连接</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span id="footer-text">Built with pixels &amp; love · LSSTHK</span>
+      <span class="footer-mid" aria-hidden="true">✦ ✦ ✦</span>
+      <span>GITHUB PAGES EDITION</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-card">这个像素小站需要启用 JavaScript 才能读取音乐和文件清单。</div>
+  </noscript>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

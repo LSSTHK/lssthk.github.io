@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T16:03:45Z",
+  "site": {
+    "name": "LSSTHK 的像素信号站",
+    "owner": "LSSTHK",
+    "kicker": "PIXEL SIGNAL STATION // EST. 2026",
+    "tagline": "把喜欢的声音和文件，收进一颗会发光的小行星。",
+    "description": "这里是 LSSTHK 的个人音乐与文件小站：听一首 8-bit 小曲，或者翻开文件柜，带走一份有趣的存档。",
+    "footer": "Built with pixels & love · LSSTHK"
+  },
+  "categories": [
+    {
+      "id": "guides",
+      "label": "使用说明"
+    },
+    {
+      "id": "documents",
+      "label": "文档"
+    },
+    {
+      "id": "images",
+      "label": "图片"
+    },
+    {
+      "id": "software",
+      "label": "软件"
+    },
+    {
+      "id": "archives",
+      "label": "压缩包"
+    },
+    {
+      "id": "samples",
+      "label": "示例文件"
+    },
+    {
+      "id": "other",
+      "label": "其他"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "millsage-pretender",
+      "title": "Pretender",
+      "artist": "millsage",
+      "album": "",
+      "description": "",
+      "src": "media/music/millsage-pretender.mp3",
+      "cover": null,
+      "duration": 325.06,
+      "size": 5201914,
+      "tags": [],
+      "featured": false,
+      "addedAt": "2026-12-21T16:03:45Z",
+      "lyrics": ""
+    }
+  ],
+  "files": [
+    {
+      "id": "welcome-guide",
+      "title": "欢迎登站 · 使用说明",
+      "description": "先读这篇：欢迎登站，以及这个示例文件柜的一点说明。",
+      "category": "guides",
+      "path": "media/files/guides/welcome.txt",
+      "size": 349,
+      "updatedAt": "2026-12-21T14:42:00Z"
+    },
+    {
+      "id": "pixel-sticker",
+      "title": "像素贴纸 · 示例文件",
+      "description": "一张原创像素小贴纸，用来测试文件搜索、预览和下载。",
+      "category": "samples",
+      "path": "media/files/samples/pixel-sticker.svg",
+      "size": 1751,
+      "updatedAt": "2026-12-21T14:42:00Z"
+    }
+  ]
+}
