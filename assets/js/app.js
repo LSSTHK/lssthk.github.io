@@ -117,7 +117,8 @@ function storedVolumeLevel() {
   const raw = safeStorageGet(STORAGE.volume);
   if (raw === null || raw === "") return DEFAULT_VOLUME;
   const value = Number(raw);
-  return Number.isFinite(value) && value >= 0 && value <= 1 ? value : DEFAULT_VOLUME;
+  // 0 只代表当前会话静音，不当作下次打开站点的默认音量。
+  return Number.isFinite(value) && value > 0 && value <= 1 ? value : DEFAULT_VOLUME;
 }
 
 function showToast(message) {
@@ -714,8 +715,7 @@ function updateProgressUI() {
 
 function updateVolumeUI() {
   const muted = dom.audio.muted || dom.audio.volume === 0;
-  const sliderValue = muted ? storedVolumeLevel() * 100 : dom.audio.volume * 100;
-  dom.volumeRange.value = String(Math.round(clamp(sliderValue, 0, 100)));
+  dom.volumeRange.value = String(Math.round(clamp(muted ? 0 : dom.audio.volume * 100, 0, 100)));
   setRangeProgress(dom.volumeRange, muted ? 0 : dom.audio.volume * 100);
   dom.volumeValue.textContent = muted ? "MUTE" : `${Math.round(dom.audio.volume * 100)}%`;
   dom.muteBtn.setAttribute("aria-pressed", String(muted));
@@ -727,7 +727,7 @@ function setVolume(percent, { persist = true } = {}) {
   const value = clamp(Number(percent) / 100, 0, 1);
   dom.audio.volume = value;
   dom.audio.muted = value === 0;
-  if (persist) safeStorageSet(STORAGE.volume, value.toFixed(2));
+  if (persist && value > 0) safeStorageSet(STORAGE.volume, value.toFixed(2));
   updateVolumeUI();
 }
 
@@ -735,7 +735,7 @@ function toggleMute() {
   if (dom.audio.muted || dom.audio.volume === 0) {
     dom.audio.muted = false;
     if (dom.audio.volume === 0) {
-      const restored = storedVolumeLevel() || DEFAULT_VOLUME;
+      const restored = storedVolumeLevel();
       dom.audio.volume = restored;
       safeStorageSet(STORAGE.volume, restored.toFixed(2));
     }
