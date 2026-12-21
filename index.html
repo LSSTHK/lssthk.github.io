@@ -11,7 +11,7 @@
   <title>LSSTHK 的像素信号站</title>
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="preload" href="./assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/css/site.css?v=20261222c">
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261222d">
 </head>
 <body>
   <a class="skip-link" href="#music">跳到主要内容</a>
@@ -280,10 +280,14 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="autoplay-prompt hidden" id="autoplay-prompt" type="button">
+    <span class="autoplay-prompt-icon" aria-hidden="true">▶</span>
+    <span id="autoplay-prompt-text">点一下，开始播放</span>
+  </button>
 
   <noscript>
     <div class="noscript-card">这个像素小站需要启用 JavaScript 才能读取音乐和文件清单。</div>
   </noscript>
-  <script type="module" src="./assets/js/app.js?v=20261222c"></script>
+  <script type="module" src="./assets/js/app.js?v=20261222d"></script>
 </body>
 </html>

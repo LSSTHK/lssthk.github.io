@@ -74,6 +74,8 @@ const dom = {
   fileEmpty: $("file-empty"),
   fileSummary: $("file-summary"),
   toast: $("toast"),
+  autoplayPrompt: $("autoplay-prompt"),
+  autoplayPromptText: $("autoplay-prompt-text"),
   loadError: $("load-error"),
   loadErrorText: $("load-error-text"),
   retryBtn: $("retry-btn"),
@@ -93,10 +95,13 @@ const state = {
   trackQuery: "",
   fileQuery: "",
   fileCategory: "all",
+  autoplayTrackId: "",
+  autoplayPending: false,
 };
 
 let toastTimer = 0;
 let lyricScrollFrame = 0;
+let autoplayUnlockBound = false;
 
 function pad2(value) {
   return String(value).padStart(2, "0");
@@ -177,6 +182,8 @@ function setRangeProgress(input, percent) {
 /* ------------------------------------------------------------------ data loading */
 
 async function loadLibrary() {
+  state.autoplayPending = false;
+  dom.autoplayPrompt.classList.add("hidden");
   dom.loadError.classList.add("hidden");
   dom.trackEmpty.classList.add("hidden");
   dom.fileEmpty.classList.add("hidden");
@@ -226,6 +233,7 @@ async function loadLibrary() {
 
 function applySiteInfo(data) {
   const site = data.site && typeof data.site === "object" ? data.site : {};
+  state.autoplayTrackId = String(site.autoplayTrackId || "").trim();
   const name = String(site.name || "LSSTHK 的像素信号站");
   document.title = name;
   document.querySelector('meta[name="description"]')?.setAttribute(
@@ -261,7 +269,11 @@ function applySiteInfo(data) {
   setText("stat-files", pad2(state.files.length));
   setText("stat-size", formatBytes(archiveBytes));
 
-  const initialTrack = state.tracks.find((track) => track.featured) || state.tracks[0] || null;
+  const initialTrack =
+    state.tracks.find((track) => track.id === state.autoplayTrackId) ||
+    state.tracks.find((track) => track.featured) ||
+    state.tracks[0] ||
+    null;
   if (initialTrack) {
     dom.currentCover.src = resolveAsset(initialTrack.cover, FALLBACK_COVER);
     dom.currentCover.alt = `${initialTrack.title || "歌曲"} 的封面`;
@@ -553,13 +565,31 @@ function updateActiveLyric(force = false) {
 
 function updatePlaybackUI() {
   const track = currentTrack();
+  const autoplayPending = !state.isPlaying && state.autoplayPending;
   dom.playerCard.classList.toggle("is-playing", state.isPlaying);
   dom.iconPlay.classList.toggle("hidden", state.isPlaying);
   dom.iconPause.classList.toggle("hidden", !state.isPlaying);
   dom.playBtn.setAttribute("aria-label", state.isPlaying ? "暂停" : "播放");
   dom.playBtn.title = state.isPlaying ? "暂停" : "播放";
-  dom.nowLabelText.textContent = state.isPlaying ? "NOW PLAYING" : track ? "PAUSED // READY" : "READY TO PLAY";
-  dom.playerStatusText.textContent = state.isPlaying ? "信号传输中 · 点击暂停" : track ? "已暂停 · 点击继续" : "播放引擎待命中";
+  dom.nowLabelText.textContent = state.isPlaying
+    ? "NOW PLAYING"
+    : autoplayPending
+      ? "TAP TO PLAY"
+      : track
+        ? "PAUSED // READY"
+        : "READY TO PLAY";
+  dom.playerStatusText.textContent = state.isPlaying
+    ? "信号传输中 · 点击暂停"
+    : autoplayPending
+      ? "浏览器限制了自动播放 · 点一下页面或下方提示条开始"
+      : track
+        ? "已暂停 · 点击继续"
+        : "播放引擎待命中";
+  dom.autoplayPrompt.classList.toggle("hidden", !autoplayPending);
+  if (autoplayPending) {
+    const title = track?.title ? `《${track.title}》` : "";
+    dom.autoplayPromptText.textContent = `点一下，开始播放${title}`;
+  }
   syncTrackRows();
   if ("mediaSession" in navigator) {
     navigator.mediaSession.playbackState = state.isPlaying ? "playing" : "paused";
@@ -625,6 +655,7 @@ function selectTrack(trackId, autoplay = true) {
 }
 
 function playAudio() {
+  state.autoplayPending = false;
   if (!currentTrack()) {
     if (state.tracks.length > 0) selectTrack(state.tracks[0].id, true);
     else showToast("还没有可播放的歌曲，请先去本机后台添加音乐。");
@@ -640,6 +671,50 @@ function playAudio() {
       showToast("无法播放这首歌曲：文件可能不存在，或浏览器不支持这种音频格式。");
     });
   }
+}
+
+function bindAutoplayUnlock() {
+  if (autoplayUnlockBound) return;
+  autoplayUnlockBound = true;
+  const resumeOnGesture = (event) => {
+    if (!state.autoplayPending) return;
+    if (event.type === "keydown" && event.code === "Space") return;
+    const target = event.target;
+    if (
+      target instanceof Element &&
+      target.closest("button, a, input, textarea, select, [contenteditable='true'], [role='button']")
+    ) {
+      return;
+    }
+    playAudio();
+  };
+  document.addEventListener("pointerdown", resumeOnGesture, { capture: true });
+  document.addEventListener("keydown", resumeOnGesture, { capture: true });
+}
+
+function attemptAutoplay() {
+  if (!state.autoplayTrackId) return;
+  const track = currentTrack();
+  if (!track || track.id !== state.autoplayTrackId) return;
+  let playPromise;
+  try {
+    playPromise = dom.audio.play();
+  } catch (error) {
+    playPromise = Promise.reject(error);
+  }
+  if (!playPromise || typeof playPromise.catch !== "function") return;
+  playPromise.catch((error) => {
+    if (error?.name === "AbortError") return;
+    state.isPlaying = false;
+    if (error?.name === "NotAllowedError") {
+      state.autoplayPending = true;
+      updatePlaybackUI();
+      bindAutoplayUnlock();
+      return;
+    }
+    updatePlaybackUI();
+    showToast("自动播放失败：请点击播放按钮重试。");
+  });
 }
 
 function togglePlayback() {
@@ -785,6 +860,7 @@ function toggleShuffle() {
 }
 
 function restorePreferences() {
+  state.autoplayPending = false;
   const volume = storedVolumeLevel();
   dom.audio.volume = volume;
   dom.audio.muted = volume === 0;
@@ -798,9 +874,17 @@ function restorePreferences() {
 
   const lastTrackId = safeStorageGet(STORAGE.track);
   const savedTrack = state.tracks.find((track) => track.id === lastTrackId);
-  const preferredTrack = savedTrack || state.tracks.find((track) => track.featured) || state.tracks[0];
-  if (preferredTrack) selectTrack(preferredTrack.id, false);
-  else renderEmptyPlayer();
+  const autoplayTrack = state.autoplayTrackId
+    ? state.tracks.find((track) => track.id === state.autoplayTrackId)
+    : null;
+  const preferredTrack =
+    autoplayTrack || savedTrack || state.tracks.find((track) => track.featured) || state.tracks[0];
+  if (preferredTrack) {
+    selectTrack(preferredTrack.id, false);
+    if (autoplayTrack) attemptAutoplay();
+  } else {
+    renderEmptyPlayer();
+  }
 }
 
 /* ------------------------------------------------------------------ media session */
@@ -834,6 +918,7 @@ function setupMediaSession() {
 function bindAudioEvents() {
   dom.audio.addEventListener("play", () => {
     state.isPlaying = true;
+    state.autoplayPending = false;
     updatePlaybackUI();
   });
   dom.audio.addEventListener("pause", () => {
@@ -856,7 +941,9 @@ function bindAudioEvents() {
     if (currentTrack()) dom.playerStatusText.textContent = "信号传输中 · 点击暂停";
   });
   dom.audio.addEventListener("canplay", () => {
-    if (!state.isPlaying && currentTrack()) dom.playerStatusText.textContent = "已暂停 · 点击继续";
+    if (!state.isPlaying && !state.autoplayPending && currentTrack()) {
+      dom.playerStatusText.textContent = "已暂停 · 点击继续";
+    }
   });
   dom.audio.addEventListener("error", () => {
     if (!state.currentTrackId) return;
@@ -873,6 +960,9 @@ function bindUiEvents() {
   dom.shuffleBtn.addEventListener("click", toggleShuffle);
   dom.repeatBtn.addEventListener("click", cycleRepeat);
   dom.muteBtn.addEventListener("click", toggleMute);
+  dom.autoplayPrompt.addEventListener("click", () => {
+    if (state.autoplayPending) playAudio();
+  });
   dom.volumeRange.addEventListener("input", () => setVolume(dom.volumeRange.value));
 
   dom.progress.addEventListener("input", () => {
