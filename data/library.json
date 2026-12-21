@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T18:26:56Z",
+  "updatedAt": "2026-12-21T18:30:29Z",
   "site": {
     "name": "LSSTHK 的像素信号站",
     "owner": "LSSTHK",
@@ -10,8 +10,8 @@
     "footer": "Built with pixels & love · LSSTHK",
     "aboutTitle": "一颗小行星的自我介绍",
     "aboutText": "一颗由像素、节拍和文件组成的小行星。这里没有推荐算法，只有站长觉得不错的声音和东西",
-    "aboutNote": "公网内容与代码托管在 GitHub Pages，音乐和文件仅通过站长的本机后台更新。",
-    "autoplayTrackId": "ばんばんしー-秋姉妹のなく顷に"
+    "aboutNote": "https://space.bilibili.com/437457729",
+    "autoplayTrackId": "kanone-atlas-rush"
   },
   "categories": [
     {
