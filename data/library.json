@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T18:22:40Z",
+  "updatedAt": "2026-12-21T18:23:50Z",
   "site": {
     "name": "LSSTHK 的像素信号站",
     "owner": "LSSTHK",
@@ -67,7 +67,7 @@
       "description": "",
       "src": "media/music/kanone-atlas-rush.flac",
       "cover": "media/covers/kanone-atlas-rush-1797876072096.jpg",
-      "duration": 141.1,
+      "duration": 136.1,
       "size": 20634791,
       "tags": [],
       "featured": false,
