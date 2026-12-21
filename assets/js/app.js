@@ -58,7 +58,6 @@ const dom = {
   currentArtist: $("current-artist"),
   currentAlbum: $("current-album"),
   currentTags: $("current-tags"),
-  currentFormat: $("current-format"),
   nowLabelText: $("now-label-text"),
   playerStatusText: $("player-status-text"),
   lyricsList: $("lyrics-list"),
@@ -424,8 +423,6 @@ function renderTrackList() {
     main.append(el("span", "track-title", title), el("span", "track-artist", artist));
     const side = el("span", "track-side");
     side.append(el("span", "track-duration", formatTime(track.duration)));
-    const firstTag = Array.isArray(track.tags) && track.tags.length ? String(track.tags[0]) : getExtension(track.src).toUpperCase();
-    if (firstTag) side.append(el("span", "track-tag", firstTag));
 
     button.append(num, eq, image, main, side);
     item.append(button);
@@ -491,7 +488,6 @@ function renderEmptyPlayer() {
   dom.currentTags.replaceChildren();
   dom.currentCover.src = resolveAsset(FALLBACK_COVER);
   dom.currentCover.alt = "默认封面";
-  dom.currentFormat.textContent = "NO SIGNAL";
   dom.lyricsList.replaceChildren(el("li", "lyrics-empty", "还没有歌词。"));
   dom.lyricsCount.textContent = "--";
   dom.timeCurrent.textContent = "00:00";
@@ -607,7 +603,6 @@ function updatePlayerInfo(track) {
       .slice(0, 4)
       .map((tag) => el("span", "tag", String(tag))),
   );
-  dom.currentFormat.textContent = (getExtension(track.src) || "AUDIO").toUpperCase();
   dom.currentCover.src = resolveAsset(track.cover, FALLBACK_COVER);
   dom.currentCover.alt = `${track.title || "歌曲"} 的封面`;
   dom.timeCurrent.textContent = "00:00";

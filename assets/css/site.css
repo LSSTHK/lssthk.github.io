@@ -1161,16 +1161,6 @@ input[type="range"]:focus-visible {
   animation-delay: -0.12s;
 }
 
-.fmt-badge {
-  flex-shrink: 0;
-  margin-left: auto;
-  padding: 2px 6px;
-  border: 1px solid rgba(125, 112, 232, 0.56);
-  color: var(--cyan);
-  font-size: 9px;
-  line-height: 1.6;
-}
-
 .lyrics-panel {
   margin-top: 22px;
   padding-top: 16px;
@@ -1481,20 +1471,6 @@ input[type="range"]:focus-visible {
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.4;
-}
-
-.track-tag {
-  display: block;
-  max-width: 76px;
-  overflow: hidden;
-  padding: 2px 5px;
-  border: 1px solid rgba(103, 232, 249, 0.33);
-  color: var(--cyan);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  line-height: 1.5;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .playlist-foot {
@@ -2548,10 +2524,6 @@ input[type="range"]:focus-visible {
 
   .track-artist {
     font-size: 0.72rem;
-  }
-
-  .track-tag {
-    display: none;
   }
 
   .filter-chips {
