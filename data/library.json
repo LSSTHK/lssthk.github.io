@@ -7,7 +7,10 @@
     "kicker": "PIXEL SIGNAL STATION // EST. 2026",
     "tagline": "把喜欢的声音和文件，收进一颗会发光的小行星",
     "description": "听一首小曲，或者翻开文件柜，带走一份有趣的存档",
-    "footer": "Built with pixels & love · LSSTHK"
+    "footer": "Built with pixels & love · LSSTHK",
+    "aboutTitle": "一颗小行星的自我介绍",
+    "aboutText": "一颗由像素、8-bit 节拍和旧文件柜组成的小行星。这里没有推荐算法，只有站长觉得不错的声音和东西。",
+    "aboutNote": "公网内容与代码托管在 GitHub Pages，音乐和文件仅通过站长的本机后台更新。"
   },
   "categories": [
     {

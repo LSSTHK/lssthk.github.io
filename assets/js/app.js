@@ -23,6 +23,11 @@ const REPEAT_LABELS = {
   all: "循环模式：列表循环",
   one: "循环模式：单曲循环",
 };
+const ABOUT_DEFAULTS = {
+  title: "一颗小行星的自我介绍",
+  text: "一颗由像素、8-bit 节拍和旧文件柜组成的小行星。这里没有推荐算法，只有站长觉得不错的声音和东西。",
+  note: "公网内容与代码托管在 GitHub Pages，音乐和文件仅通过站长的本机后台更新。",
+};
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, className = "", text = null) => {
@@ -240,6 +245,13 @@ function applySiteInfo(data) {
   );
   setText("footer-text", site.footer || "Built with pixels & love");
   setText("about-owner", site.owner || "LSSTHK");
+  const aboutText = String(site.aboutText ?? ABOUT_DEFAULTS.text);
+  const aboutNote = String(site.aboutNote ?? ABOUT_DEFAULTS.note);
+  setText("about-title", String(site.aboutTitle || ABOUT_DEFAULTS.title));
+  setText("about-text", aboutText);
+  setText("about-note", aboutNote);
+  $("about-text").classList.toggle("hidden", !aboutText.trim());
+  $("about-note").classList.toggle("hidden", !aboutNote.trim());
   setText("last-updated", formatDate(data.updatedAt));
 
   const archiveBytes =
