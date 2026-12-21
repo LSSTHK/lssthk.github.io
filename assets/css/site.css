@@ -1049,6 +1049,23 @@ input[type="range"]:focus-visible {
   margin-left: auto;
 }
 
+.volume-label {
+  margin-right: 3px;
+  color: var(--muted);
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  line-height: 1;
+}
+
+.volume-value {
+  min-width: 32px;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  text-align: right;
+}
+
 #volume-range {
   width: 86px;
   height: 8px;
@@ -2181,11 +2198,42 @@ input[type="range"]:focus-visible {
 
   .player-controls {
     justify-content: center;
-    gap: 3px;
+    gap: 4px;
+    row-gap: 10px;
   }
 
   .volume {
-    display: none;
+    display: flex;
+    flex: 1 0 100%;
+    justify-content: center;
+    gap: 5px;
+    margin-left: 0;
+    padding-top: 10px;
+    border-top: 2px dashed rgba(125, 112, 232, 0.3);
+  }
+
+  .volume-label {
+    margin-right: 1px;
+    font-size: 8px;
+  }
+
+  #volume-range {
+    flex: 1 1 90px;
+    width: auto;
+    min-width: 80px;
+    max-width: 200px;
+    height: 12px;
+    border-color: var(--line-bright);
+  }
+
+  #volume-range::-webkit-slider-thumb {
+    width: 16px;
+    height: 24px;
+  }
+
+  #volume-range::-moz-range-thumb {
+    width: 14px;
+    height: 22px;
   }
 
   .play-btn {

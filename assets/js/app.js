@@ -44,6 +44,7 @@ const dom = {
   repeatBtn: $("repeat-btn"),
   muteBtn: $("mute-btn"),
   volumeRange: $("volume-range"),
+  volumeValue: $("volume-value"),
   progress: $("progress"),
   timeCurrent: $("time-current"),
   timeTotal: $("time-total"),
@@ -110,6 +111,13 @@ function safeStorageSet(key, value) {
   } catch {
     // 无痕浏览或禁用存储时，不影响正常播放。
   }
+}
+
+function storedVolumeLevel() {
+  const raw = safeStorageGet(STORAGE.volume);
+  if (raw === null || raw === "") return DEFAULT_VOLUME;
+  const value = Number(raw);
+  return Number.isFinite(value) && value >= 0 && value <= 1 ? value : DEFAULT_VOLUME;
 }
 
 function showToast(message) {
@@ -705,10 +713,11 @@ function updateProgressUI() {
 }
 
 function updateVolumeUI() {
-  const percent = dom.audio.muted ? 0 : dom.audio.volume * 100;
-  dom.volumeRange.value = String(Math.round(dom.audio.muted ? clamp(Number(safeStorageGet(STORAGE.volume)) * 100 || DEFAULT_VOLUME * 100, 0, 100) : dom.audio.volume * 100));
-  setRangeProgress(dom.volumeRange, percent);
   const muted = dom.audio.muted || dom.audio.volume === 0;
+  const sliderValue = muted ? storedVolumeLevel() * 100 : dom.audio.volume * 100;
+  dom.volumeRange.value = String(Math.round(clamp(sliderValue, 0, 100)));
+  setRangeProgress(dom.volumeRange, muted ? 0 : dom.audio.volume * 100);
+  dom.volumeValue.textContent = muted ? "MUTE" : `${Math.round(dom.audio.volume * 100)}%`;
   dom.muteBtn.setAttribute("aria-pressed", String(muted));
   dom.muteBtn.setAttribute("aria-label", muted ? "取消静音" : "静音");
   dom.muteBtn.title = muted ? "取消静音" : "静音";
@@ -718,12 +727,21 @@ function setVolume(percent, { persist = true } = {}) {
   const value = clamp(Number(percent) / 100, 0, 1);
   dom.audio.volume = value;
   dom.audio.muted = value === 0;
-  if (persist && value > 0) safeStorageSet(STORAGE.volume, value.toFixed(2));
+  if (persist) safeStorageSet(STORAGE.volume, value.toFixed(2));
   updateVolumeUI();
 }
 
 function toggleMute() {
-  dom.audio.muted = !dom.audio.muted;
+  if (dom.audio.muted || dom.audio.volume === 0) {
+    dom.audio.muted = false;
+    if (dom.audio.volume === 0) {
+      const restored = storedVolumeLevel() || DEFAULT_VOLUME;
+      dom.audio.volume = restored;
+      safeStorageSet(STORAGE.volume, restored.toFixed(2));
+    }
+  } else {
+    dom.audio.muted = true;
+  }
   updateVolumeUI();
 }
 
@@ -755,8 +773,7 @@ function toggleShuffle() {
 }
 
 function restorePreferences() {
-  const storedVolume = Number(safeStorageGet(STORAGE.volume));
-  const volume = Number.isFinite(storedVolume) && storedVolume >= 0 && storedVolume <= 1 ? storedVolume : DEFAULT_VOLUME;
+  const volume = storedVolumeLevel();
   dom.audio.volume = volume;
   dom.audio.muted = volume === 0;
 
